@@ -74,6 +74,13 @@ def add_expense(
     }
 
 
+def delete_by_id(expenses: list[Expense], expense_id: int) -> list[Expense]:
+    updated = [expense for expense in expenses if expense["id"] != expense_id]
+    if len(updated) == len(expenses):
+        raise ValueError(f"Витрату з id={expense_id} не знайдено")
+    return updated
+
+
 if __name__ == "__main__":
     data = [
         {
