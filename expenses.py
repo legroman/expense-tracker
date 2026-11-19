@@ -1,6 +1,7 @@
 # expenses.py
 import json
 import os
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import TypedDict
@@ -43,6 +44,34 @@ def save_expenses(expenses: list[Expense], path: Path) -> None:
     except Exception:
         temp_path.unlink(missing_ok=True)
         raise
+
+
+def add_expense(
+    expenses: list[Expense], amount: Decimal, category: str, description: str, date: str
+) -> Expense:
+    if amount <= 0:
+        raise ValueError("Сума повинна бути більшою за 0")
+
+    if not (category := category.strip()):
+        raise ValueError("Категорія не може бути порожня")
+
+    if not (description := description.strip()):
+        raise ValueError("Опис не може бути порожнім")
+
+    try:
+        date = datetime.strptime(date.strip(), "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError as error:
+        raise ValueError("Некоректна дата: очікується формат YYYY-MM-DD") from error
+
+    next_id = max((expense["id"] for expense in expenses), default=0) + 1
+
+    return {
+        "id": next_id,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "date": date,
+    }
 
 
 if __name__ == "__main__":
