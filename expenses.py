@@ -81,20 +81,57 @@ def delete_by_id(expenses: list[Expense], expense_id: int) -> list[Expense]:
     return updated
 
 
+def summarize(expenses: list[Expense]) -> tuple[Decimal, dict[str, Decimal]]:
+    total = Decimal("0")
+    total_by_category: dict[str, Decimal] = {}
+
+    for expense in expenses:
+        amount = expense["amount"]
+        category = expense["category"].casefold()
+
+        total += amount
+        total_by_category[category] = (
+            total_by_category.get(category, Decimal("0")) + amount
+        )
+
+    return total, total_by_category
+
+
 if __name__ == "__main__":
     data = [
         {
             "id": 1,
-            "amount": 150.50,
+            "amount": 150.5,
             "category": "Їжа",
             "description": "Обід у кафе",
-            "date": "2026-11-15",
+            "date": "2026-11-11",
         },
         {
             "id": 2,
-            "amount": 19.99,
+            "amount": 300.0,
             "category": "Транспорт",
             "description": "Таксі",
+            "date": "2026-11-12",
+        },
+        {
+            "id": 3,
+            "amount": 100.5,
+            "category": "їжа",
+            "description": "Закупка продуктів",
+            "date": "2026-11-14",
+        },
+        {
+            "id": 4,
+            "amount": 55.3,
+            "category": "Транспорт",
+            "description": "Автобус",
+            "date": "2026-11-14",
+        },
+        {
+            "id": 5,
+            "amount": 120.99,
+            "category": "Відпочинок",
+            "description": "Похід до театру",
             "date": "2026-11-16",
         },
     ]
