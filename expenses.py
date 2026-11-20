@@ -97,6 +97,14 @@ def summarize(expenses: list[Expense]) -> tuple[Decimal, dict[str, Decimal]]:
     return total, total_by_category
 
 
+def list_expenses(expenses: list[Expense]) -> list[str]:
+    sorted_expenses = sorted(expenses, key=lambda e: (e["date"], e["id"]))
+    return [
+        f"{e['id']} | {e['date']} | {e['category']} | {e['amount']:.2f} | {e['description']}"
+        for e in sorted_expenses
+    ]
+
+
 if __name__ == "__main__":
     data = [
         {
@@ -118,21 +126,28 @@ if __name__ == "__main__":
             "amount": 100.5,
             "category": "їжа",
             "description": "Закупка продуктів",
-            "date": "2026-11-14",
+            "date": "2026-11-19",
         },
         {
             "id": 4,
             "amount": 55.3,
             "category": "Транспорт",
             "description": "Автобус",
-            "date": "2026-11-14",
+            "date": "2026-11-11",
         },
         {
             "id": 5,
             "amount": 120.99,
             "category": "Відпочинок",
             "description": "Похід до театру",
-            "date": "2026-11-16",
+            "date": "2026-11-19",
+        },
+        {
+            "id": 6,
+            "amount": 200.5,
+            "category": "Їжа",
+            "description": "Обід у ресторані",
+            "date": "2026-11-11",
         },
     ]
 
