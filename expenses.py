@@ -105,6 +105,16 @@ def list_expenses(expenses: list[Expense]) -> list[str]:
     ]
 
 
+def menu() -> None:
+    print("=== Трекер витрат ===")
+    print("1. Додати витрату")
+    print("2. Показати всі витрати")
+    print("3. Видалити витрату за id")
+    print("4. Підсумок")
+    print("5. Вихід")
+    print("\n")
+
+
 if __name__ == "__main__":
     data = [
         {
