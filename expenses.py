@@ -2,7 +2,7 @@
 import json
 import os
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import TypedDict
 
@@ -113,6 +113,67 @@ def menu() -> None:
     print("4. Підсумок")
     print("5. Вихід")
     print("\n")
+
+
+def get_amount() -> Decimal | None:
+    try:
+        amount = Decimal(input("Введіть суму витрати: ").strip().replace(",", "."))
+    except InvalidOperation:
+        print("Некоректна сума. Введіть число, наприклад 120.50.")
+        return None
+
+    if not amount.is_finite() or amount <= 0:
+        print("Введіть скінченне число більше за нуль.")
+        return None
+
+    return amount
+
+
+def get_category() -> str | None:
+    category = input("Введіть категорію витрати: ").strip()
+
+    if not category:
+        print("Ви не ввели категорію (наприклад: їжа, транспорт, дім).")
+        return None
+
+    return category
+
+
+def get_description() -> str | None:
+    description = input("Введіть опис витрати: ").strip()
+
+    if not description:
+        print("Ви не ввели опис витрати. Вкажіть, на що пішли гроші.")
+        return None
+
+    return description
+
+
+def get_date() -> str | None:
+    raw_date = input("Введіть дату (YYYY-MM-DD, Enter — сьогодні): ").strip()
+
+    if not raw_date:
+        return datetime.today().strftime("%Y-%m-%d")
+
+    try:
+        return datetime.strptime(raw_date, "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError:
+        print("Некоректна дата. Введіть у форматі YYYY-MM-DD (наприклад, 2026-11-22).")
+        return None
+
+
+def get_id() -> int | None:
+    try:
+        user_id = int(input("Введіть ID витрати: ").strip())
+    except ValueError:
+        print("Некоректний ввід. Введіть ціле число.")
+        return None
+
+    if user_id <= 0:
+        print("ID має бути додатним цілим числом.")
+        return None
+
+    return user_id
 
 
 if __name__ == "__main__":
