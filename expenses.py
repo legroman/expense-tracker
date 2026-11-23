@@ -23,7 +23,10 @@ def load_expenses(path: Path) -> list[Expense]:
             if not data.strip():
                 return []
 
-            return json.loads(data, parse_float=Decimal)
+            expenses = json.loads(data)
+            for expense in expenses:
+                expense["amount"] = Decimal(str(expense["amount"]))
+            return expenses
     except FileNotFoundError:
         return []
     except json.decoder.JSONDecodeError:
@@ -100,7 +103,8 @@ def summarize(expenses: list[Expense]) -> tuple[Decimal, dict[str, Decimal]]:
 def list_expenses(expenses: list[Expense]) -> list[str]:
     sorted_expenses = sorted(expenses, key=lambda e: (e["date"], e["id"]))
     return [
-        f"{e['id']} | {e['date']} | {e['category']} | {e['amount']:.2f} | {e['description']}"
+        f"{e['id']} | {e['date']} | {e['category']} | {e['amount']:.2f} | "
+        f"{e['description']}"
         for e in sorted_expenses
     ]
 
@@ -112,7 +116,7 @@ def menu() -> None:
     print("3. Видалити витрату за id")
     print("4. Підсумок")
     print("5. Вихід")
-    print("\n")
+    print()
 
 
 def get_amount() -> Decimal | None:
@@ -120,10 +124,12 @@ def get_amount() -> Decimal | None:
         amount = Decimal(input("Введіть суму витрати: ").strip().replace(",", "."))
     except InvalidOperation:
         print("Некоректна сума. Введіть число, наприклад 120.50.")
+        print()
         return None
 
     if not amount.is_finite() or amount <= 0:
         print("Введіть скінченне число більше за нуль.")
+        print()
         return None
 
     return amount
@@ -134,6 +140,7 @@ def get_category() -> str | None:
 
     if not category:
         print("Ви не ввели категорію (наприклад: їжа, транспорт, дім).")
+        print()
         return None
 
     return category
@@ -144,6 +151,7 @@ def get_description() -> str | None:
 
     if not description:
         print("Ви не ввели опис витрати. Вкажіть, на що пішли гроші.")
+        print()
         return None
 
     return description
@@ -159,6 +167,7 @@ def get_date() -> str | None:
         return datetime.strptime(raw_date, "%Y-%m-%d").strftime("%Y-%m-%d")
     except ValueError:
         print("Некоректна дата. Введіть у форматі YYYY-MM-DD (наприклад, 2026-11-22).")
+        print()
         return None
 
 
@@ -167,10 +176,12 @@ def get_id() -> int | None:
         user_id = int(input("Введіть ID витрати: ").strip())
     except ValueError:
         print("Некоректний ввід. Введіть ціле число.")
+        print()
         return None
 
     if user_id <= 0:
         print("ID має бути додатним цілим числом.")
+        print()
         return None
 
     return user_id
